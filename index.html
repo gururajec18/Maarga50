@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50 Odyssey Sites — Curated Web Explorer</title>
+  <style>
+    /* CSS Variables for Dynamic Theme Mapping */
+    :root {
+      --primary: #00cfc1;
+      --bg-top: #0a192f;
+      --bg-page: #050c16;
+      --card-bg: rgba(10, 25, 47, 0.7);
+      --text-main: #e2e8f0;
+      --text-muted: #8892b0;
+      --accent: #00b4d8;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --border-color: rgba(0, 207, 193, 0.2);
+      --input-bg: rgba(255, 255, 255, 0.05);
+      --dropdown-color: #00b4d8;
+      --shadow-color: rgba(0, 207, 193, 0.2);
+      --transition-speed: 0.4s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease, font-family var(--transition-speed) ease;
+      position: relative;
+    }
+
+    /* Decorative background pattern */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+      transition: background var(--transition-speed) ease;
+    }
+
+    body.theme-earth::before {
+      background-image: linear-gradient(var(--primary) 1px, transparent 1px), linear-gradient(90deg, var(--primary) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    body.theme-space::before {
+      background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+      background-size: 550px 550px, 350px 350px;
+      background-position: 0 0, 40px 60px;
+      opacity: 0.12;
+    }
+
+    body.theme-data::before {
+      background-image: radial-gradient(var(--primary) 1px, transparent 0), radial-gradient(var(--primary) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      opacity: 0.06;
+    }
+
+    body.theme-vintage::before {
+      background: radial-gradient(circle, transparent 20%, #f4ead4 20%, #f4ead4 21%, transparent 21%, transparent 79%, #f4ead4 79%, #f4ead4 80%, transparent 80%),
+                  radial-gradient(circle, transparent 20%, #f4ead4 20%, #f4ead4 21%, transparent 21%, transparent 79%, #f4ead4 79%, #f4ead4 80%, transparent 80%) 50px 50px;
+      background-size: 100px 100px;
+      opacity: 0.12;
+    }
+
+    body.theme-art::before {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 25%, transparent 25%), 
+                  linear-gradient(225deg, rgba(212, 175, 55, 0.05) 25%, transparent 25%), 
+                  linear-gradient(45deg, rgba(212, 175, 55, 0.05) 25%, transparent 25%), 
+                  linear-gradient(315deg, rgba(212, 175, 55, 0.05) 25%, #110b07 25%);
+      background-position: 40px 0, 40px 0, 0 0, 0 0;
+      background-size: 80px 80px;
+      opacity: 0.2;
+    }
+
+    body.theme-playful::before {
+      background: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255,107,107,0.05) 15px, rgba(255,107,107,0.05) 30px);
+    }
+
+    header {
+      background-color: var(--bg-top);
+      border-bottom: 2px solid var(--primary);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), 0 0 15px var(--shadow-color);
+      transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    }
+
+    .branding h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .branding h1 span.accent-text {
+      color: var(--primary);
+    }
+
+    .selector-wrapper {
+      position: relative;
+      width: 320px;
+    }
+
+    select {
+      width: 100%;
+      background-color: var(--input-bg);
+      color: var(--dropdown-color);
+      font-weight: 600;
+      border: 1.5px solid var(--border-color);
+      padding: 10px 40px 10px 16px;
+      border-radius: 8px;
+      font-family: var(--font-family);
+      font-size: 15px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      transition: all 0.3s ease;
+    }
+
+    select option {
+      color: var(--dropdown-color);
+      background-color: var(--bg-top);
+      font-weight: normal;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--shadow-color);
+    }
+
+    .selector-wrapper::after {
+      content: '▼';
+      font-size: 10px;
+      color: var(--text-muted);
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* Main Container */
+    main {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 24px;
+      z-index: 5;
+    }
+
+    .card-container {
+      width: 100%;
+      max-width: 680px;
+      perspective: 1000px;
+    }
+
+    /* Glance Card Design */
+    .glance-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px var(--shadow-color);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      transform-style: preserve-3d;
+      backdrop-filter: blur(10px);
+    }
+
+    .glance-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 35px var(--shadow-color);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 16px;
+      gap: 15px;
+    }
+
+    .site-index {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .category-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background-color: var(--primary);
+      color: var(--bg-top);
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    }
+
+    .site-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .site-summary {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--primary);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .glance-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glance-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    .glance-text {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    /* Action Buttons */
+    .action-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .btn-nav-wrapper {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-nav:hover {
+      background-color: var(--primary);
+      color: var(--bg-top);
+      border-color: var(--primary);
+    }
+
+    .btn-launch {
+      flex-grow: 1;
+      background-color: var(--primary);
+      color: var(--bg-top);
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-launch:hover {
+      background-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-launch:active {
+      transform: translateY(0);
+    }
+
+    .keyboard-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 15px;
+    }
+
+    /* Fixed Footer */
+    footer {
+      background-color: var(--bg-top);
+      border-top: 1px solid var(--border-color);
+      padding: 14px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      z-index: 10;
+      transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    footer strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+      }
+      .selector-wrapper {
+        width: 100%;
+      }
+      .glance-card {
+        padding: 24px;
+      }
+      .site-title {
+        font-size: 28px;
+      }
+      .glance-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body class="theme-earth">
+
+  <!-- Header Section -->
+  <header>
+    <div class="branding">
+      <h1><span class="accent-text">ಗುರುರಾಜ ಅವರ </span> 50 ಸಾಹಸಮಯ  ಮಾರ್ಗ</h1>
+    </div>
+    
+    <div class="selector-wrapper">
+      <select id="site-select" aria-label="Select Site to Explore"></select>
+    </div>
+  </header>
+
+  <!-- Main Card Workspace -->
+  <main>
+    <div class="card-container">
+      <article class="glance-card">
+        <div class="card-header">
+          <span id="site-index" class="site-index">SITE 1 OF 50</span>
+          <span id="category-badge" class="category-badge">Earth & Maps</span>
+        </div>
+        
+        <div>
+          <h2 id="site-title" class="site-title">Zoom Earth</h2>
+          <p id="site-summary" class="site-summary">Watch the world via live satellite imagery</p>
+        </div>
+
+        <div class="glance-section">
+          <h3 class="glance-title">At a Glance</h3>
+          <p id="glance-text" class="glance-text">
+            Explore real-time satellite maps, track hurricanes, wildfires, and weather patterns as they happen. Watch day turn into night across the globe with interactive layers.
+          </p>
+        </div>
+
+        <div class="action-panel">
+          <div class="btn-nav-wrapper">
+            <button id="prev-btn" class="btn-nav" title="Previous site (Left Arrow)" aria-label="Previous Site">◀</button>
+            <button id="next-btn" class="btn-nav" title="Next site (Right Arrow)" aria-label="Next Site">▶</button>
+          </div>
+          
+          <a id="launch-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-launch">
+            Explore Website ↗
+          </a>
+        </div>
+      </article>
+
+      <div class="keyboard-tip">
+        💡 Tip: Use your keyboard's <strong>Left Arrow</strong> and <strong>Right Arrow</strong> keys to flip through sites.
+      </div>
+    </div>
+  </main>
+
+  <!-- Developed by Footer -->
+  <footer>
+    Developed by <strong>Gururaj Surampalli</strong> | Handcrafted Web Application
+  </footer>
+
+  <script>
+    // 50 Sites Database with expanded "short glances" and dynamic themes
+    const sites = [
+      {
+        id: 1,
+        title: "Zoom Earth",
+        url: "https://zoom.earth",
+        desc: "Watch the world via live satellite imagery",
+        category: "Earth & Maps",
+        theme: "earth",
+        glance: "Explore real-time satellite maps, track hurricanes, wildfires, and weather patterns as they happen. Watch day turn into night across the globe with interactive layers."
+      },
+      {
+        id: 2,
+        title: "Flightradar24",
+        url: "https://www.flightradar24.com",
+        desc: "See every plane currently in the sky",
+        category: "Earth & Maps",
+        theme: "data",
+        glance: "Watch global air traffic in real-time. Click on any aircraft to see its route, flight number, speed, altitude, and aircraft type."
+      },
+      {
+        id: 3,
+        title: "MarineTraffic",
+        url: "https://www.marinetraffic.com",
+        desc: "Track all ships at sea in real time",
+        category: "Earth & Maps",
+        theme: "earth",
+        glance: "Track cargo ships, cruise liners, and yachts across the world's oceans in real-time. Identify ports, vessels, and shipping lanes."
+      },
+      {
+        id: 4,
+        title: "Windy",
+        url: "https://www.windy.com",
+        desc: "Live map of winds and storms",
+        category: "Earth & Maps",
+        theme: "earth",
+        glance: "An interactive weather map visualizing wind, waves, rain, and temperature currents. Highly detailed and trusted by pilots, sailors, and weather enthusiasts."
+      },
+      {
+        id: 5,
+        title: "LightningMaps",
+        url: "https://www.lightningmaps.org",
+        desc: "Watch lightning strikes hitting Earth in real time",
+        category: "Earth & Maps",
+        theme: "data",
+        glance: "A real-time map displaying lightning strikes as they occur across the globe, calculating the sound wave distance."
+      },
+      {
+        id: 6,
+        title: "Earthquake USGS",
+        url: "https://earthquake.usgs.gov",
+        desc: "Live list of recent earthquakes",
+        category: "Earth & Maps",
+        theme: "data",
+        glance: "Live tracking of seismic activity worldwide, provided by the US Geological Survey. Explore earthquake magnitudes, depths, and exact locations."
+      },
+      {
+        id: 7,
+        title: "Submarine Cable Map",
+        url: "https://www.submarinecablemap.com",
+        desc: "Ocean cables carrying the internet",
+        category: "Earth & Maps",
+        theme: "earth",
+        glance: "A comprehensive map of the physical undersea fiber-optic cables that carry the global internet between continents."
+      },
+      {
+        id: 8,
+        title: "Global Forest Watch",
+        url: "https://www.globalforestwatch.org",
+        desc: "Watch forests disappear from space",
+        category: "Earth & Maps",
+        theme: "earth",
+        glance: "Monitor the health of forests worldwide. Track deforestation, tree cover loss, and forest fires using satellite analysis."
+      },
+      {
+        id: 9,
+        title: "Worldometers",
+        url: "https://www.worldometers.info",
+        desc: "The world's statistics, second by second",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "Live global counters tracking world population, government spending, energy consumption, environment, and health statistics in real-time."
+      },
+      {
+        id: 10,
+        title: "Internet Live Stats",
+        url: "https://www.internetlivestats.com",
+        desc: "Current number of tweets and searches being posted",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "Watch the internet grow second by second. See the live count of active websites, emails sent, tweets, and Google searches today."
+      },
+      {
+        id: 11,
+        title: "The True Size",
+        url: "https://thetruesize.com",
+        desc: "Compare the true sizes of countries",
+        category: "Earth & Maps",
+        theme: "playful",
+        glance: "Drag and drop countries over each other to see how map projections distort their actual sizes relative to the equator."
+      },
+      {
+        id: 12,
+        title: "Old Maps Online",
+        url: "https://www.oldmapsonline.org",
+        desc: "Maps from centuries ago",
+        category: "Earth & Maps",
+        theme: "vintage",
+        glance: "A gateway to historical maps from libraries across the globe. Search any location to find old historical maps spanning centuries."
+      },
+      {
+        id: 13,
+        title: "David Rumsey Map Collection",
+        url: "https://www.davidrumsey.com",
+        desc: "Archive of 150,000 historical maps",
+        category: "Earth & Maps",
+        theme: "vintage",
+        glance: "Access over 150,000 digitized historical maps. Features interactive 3D globes and historical overlays on modern maps."
+      },
+      {
+        id: 14,
+        title: "OpenStreetMap",
+        url: "https://www.openstreetmap.org",
+        desc: "World map drawn by volunteers",
+        category: "Earth & Maps",
+        theme: "earth",
+        glance: "A collaborative, free wiki world map created and updated by volunteers worldwide. Highly detailed and open-source."
+      },
+      {
+        id: 15,
+        title: "Window Swap",
+        url: "https://www.window-swap.com",
+        desc: "Look out the window of a random person around the world",
+        category: "Fun & Travel",
+        theme: "playful",
+        glance: "Peer through windows shared by random people around the world. A peaceful way to experience travel and local environments from home."
+      },
+      {
+        id: 16,
+        title: "Virtual Vacation",
+        url: "https://www.virtualvacation.us",
+        desc: "Virtual walks through cities",
+        category: "Fun & Travel",
+        theme: "playful",
+        glance: "Walk, run, or drive through various cities across the globe using interactive POV videos, soundscapes, and walking tours."
+      },
+      {
+        id: 17,
+        title: "MapCrunch",
+        url: "https://www.mapcrunch.com",
+        desc: "Teleport to a random spot on Earth",
+        category: "Fun & Travel",
+        theme: "playful",
+        glance: "Teleport to a random Google Street View location on Earth. Challenge yourself to find your way back to civilization."
+      },
+      {
+        id: 18,
+        title: "Atlas Obscura",
+        url: "https://www.atlasobscura.com",
+        desc: "Catalog of the world's strangest places",
+        category: "Fun & Travel",
+        theme: "vintage",
+        glance: "An inspiring catalog of the world's most unusual, hidden, and wondrous places. Perfect for planning off-the-beaten-path travel."
+      },
+      {
+        id: 19,
+        title: "Neal.fun",
+        url: "https://neal.fun",
+        desc: "Interactive knowledge experiences",
+        category: "Stats & Knowledge",
+        theme: "playful",
+        glance: "A collection of high-quality interactive web games, visual grids, and knowledge toys created by developer Neal Agarwal."
+      },
+      {
+        id: 20,
+        title: "Scale of the Universe",
+        url: "https://htwins.net/scale2",
+        desc: "Scale journey from atom to universe",
+        category: "Cosmos & Science",
+        theme: "space",
+        glance: "An interactive scrolling tool that zooms from the smallest subatomic particles all the way to the boundaries of the observable universe."
+      },
+      {
+        id: 21,
+        title: "Eyes on NASA",
+        url: "https://eyes.nasa.gov",
+        desc: "Explore the solar system in 3D",
+        category: "Cosmos & Science",
+        theme: "space",
+        glance: "Explore the solar system, earth-monitoring satellites, and deep space missions in real-time 3D using real NASA data."
+      },
+      {
+        id: 22,
+        title: "Stellarium Web",
+        url: "https://stellarium-web.org",
+        desc: "Real sky map in your browser",
+        category: "Cosmos & Science",
+        theme: "space",
+        glance: "A fully interactive star map that shows the night sky from any location and time. Identify stars, planets, and constellations."
+      },
+      {
+        id: 23,
+        title: "APOD (NASA)",
+        url: "https://apod.nasa.gov",
+        desc: "NASA's astronomy picture of the day",
+        category: "Cosmos & Science",
+        theme: "space",
+        glance: "NASA's Astronomy Picture of the Day. Each day features a new cosmic image explained by a professional astronomer."
+      },
+      {
+        id: 24,
+        title: "NASA Visual Archive",
+        url: "https://images.nasa.gov",
+        desc: "NASA's entire visual archive, free",
+        category: "Cosmos & Science",
+        theme: "space",
+        glance: "Search and download thousands of high-resolution images, videos, and audio clips from NASA's history of space exploration."
+      },
+      {
+        id: 25,
+        title: "The Pudding",
+        url: "https://pudding.cool",
+        desc: "Visual articles told through data",
+        category: "Stats & Knowledge",
+        theme: "art",
+        glance: "A digital publication that explains complex cultural, social, and scientific topics using visual essays and data journalism."
+      },
+      {
+        id: 26,
+        title: "Our World in Data",
+        url: "https://ourworldindata.org",
+        desc: "The state of the world with real data",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "A research-focused database showing global trends in poverty, health, climate, and demographics using clear data visualizations."
+      },
+      {
+        id: 27,
+        title: "Gapminder",
+        url: "https://www.gapminder.org",
+        desc: "What we mistakenly think we know about the world",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "Test your knowledge about global development and fight misconceptions with charts showing how the world is actually changing."
+      },
+      {
+        id: 28,
+        title: "Information is Beautiful",
+        url: "https://informationisbeautiful.net",
+        desc: "Visualizing complex data",
+        category: "Stats & Knowledge",
+        theme: "art",
+        glance: "A library of stunning data visualizations, infographics, and charts designed by David McCandless."
+      },
+      {
+        id: 29,
+        title: "World Bank Data",
+        url: "https://data.worldbank.org",
+        desc: "World Bank's open data",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "The official open data portal of the World Bank, providing global development indicators, economic stats, and regional datasets."
+      },
+      {
+        id: 30,
+        title: "Turkey Official Statistics",
+        url: "https://data.tuik.gov.tr",
+        desc: "Turkey's official statistics database",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "The central database for Turkey's national statistics, tracking demographics, economy, agriculture, and social indicators."
+      },
+      {
+        id: 31,
+        title: "Internet Archive",
+        url: "https://archive.org",
+        desc: "Archive of millions of books, films, and software",
+        category: "Libraries & Books",
+        theme: "vintage",
+        glance: "A digital library containing millions of free books, movies, software, music, and archived versions of web pages via the Wayback Machine."
+      },
+      {
+        id: 32,
+        title: "Project Gutenberg",
+        url: "https://www.gutenberg.org",
+        desc: "70,000 free books whose copyrights have expired",
+        category: "Libraries & Books",
+        theme: "vintage",
+        glance: "A library of over 70,000 free eBooks. Focuses on older literary works whose copyrights have expired, available in multiple formats."
+      },
+      {
+        id: 33,
+        title: "Open Library",
+        url: "https://openlibrary.org",
+        desc: "Record of every book in the world",
+        category: "Libraries & Books",
+        theme: "vintage",
+        glance: "An open, editable catalog of every book ever published. Borrow digitized books and track your reading goals online."
+      },
+      {
+        id: 34,
+        title: "Library of Congress",
+        url: "https://www.loc.gov",
+        desc: "U.S. Library of Congress digital archive",
+        category: "Libraries & Books",
+        theme: "vintage",
+        glance: "The digital archives of the largest library in the world. Explore millions of historical documents, photos, maps, and audio recordings."
+      },
+      {
+        id: 35,
+        title: "Europeana",
+        url: "https://www.europeana.eu",
+        desc: "Europe's cultural heritage archive",
+        category: "Libraries & Books",
+        theme: "art",
+        glance: "Discover Europe's digital cultural heritage. Access millions of digitized artworks, books, archival records, and museum items."
+      },
+      {
+        id: 36,
+        title: "Digital Public Library of America",
+        url: "https://dp.la",
+        desc: "America's digital library collection",
+        category: "Libraries & Books",
+        theme: "vintage",
+        glance: "A unified portal bringing together millions of digital materials from libraries, archives, and museums across the United States."
+      },
+      {
+        id: 37,
+        title: "Google Arts & Culture",
+        url: "https://artsandculture.google.com",
+        desc: "Tour museums from home",
+        category: "Art, Music & Culture",
+        theme: "art",
+        glance: "Virtual museum tours, high-resolution artwork close-ups, and interactive stories exploring art, history, and wonders of the world."
+      },
+      {
+        id: 38,
+        title: "Rijksmuseum",
+        url: "https://www.rijksmuseum.nl",
+        desc: "Download artworks in high resolution",
+        category: "Art, Music & Culture",
+        theme: "art",
+        glance: "Explore and download high-resolution masterworks from the Dutch national museum in Amsterdam, including works by Rembrandt and Vermeer."
+      },
+      {
+        id: 39,
+        title: "WikiArt",
+        url: "https://www.wikiart.org",
+        desc: "Archive of 250,000 artworks",
+        category: "Art, Music & Culture",
+        theme: "art",
+        glance: "A comprehensive wiki database of fine art from all historical eras. Search over 250,000 artworks by artist, movement, or school."
+      },
+      {
+        id: 40,
+        title: "Public Domain Review",
+        url: "https://publicdomainreview.org",
+        desc: "Forgotten visual treasures of history",
+        category: "Art, Music & Culture",
+        theme: "vintage",
+        glance: "An online journal dedicated to exploring curious and compelling works from the history of art, literature, and ideas."
+      },
+      {
+        id: 41,
+        title: "Open Culture",
+        url: "https://www.openculture.com",
+        desc: "Free archive of culture and education",
+        category: "Art, Music & Culture",
+        theme: "vintage",
+        glance: "A curated directory of free cultural and educational media. Find free online courses, audiobooks, movies, and language lessons."
+      },
+      {
+        id: 42,
+        title: "Met Museum",
+        url: "https://www.metmuseum.org",
+        desc: "Met Museum's open collection",
+        category: "Art, Music & Culture",
+        theme: "art",
+        glance: "The open access collections database of the Metropolitan Museum of Art in New York. Download high-res images of public domain artworks."
+      },
+      {
+        id: 43,
+        title: "MusicMap",
+        url: "https://musicmap.info",
+        desc: "Family tree of music genres",
+        category: "Art, Music & Culture",
+        theme: "art",
+        glance: "An interactive genealogy map showing the relations, influences, and histories of music genres from the late 19th century to the present."
+      },
+      {
+        id: 44,
+        title: "Radiooooo",
+        url: "https://radiooooo.com",
+        desc: "Pick a country and decade to listen to that era",
+        category: "Art, Music & Culture",
+        theme: "vintage",
+        glance: "A musical time machine. Select a country on the world map and a decade from the 1900s to today to listen to popular music of that era."
+      },
+      {
+        id: 45,
+        title: "Listen to Hatnote",
+        url: "https://listen.hatnote.com",
+        desc: "Turn Wikipedia edits into audio",
+        category: "Art, Music & Culture",
+        theme: "art",
+        glance: "Listen to the sound of Wikipedia being edited in real-time. Bells represent additions, strings represent subtractions."
+      },
+      {
+        id: 46,
+        title: "Wikipedia Random",
+        url: "https://en.wikipedia.org/wiki/Special:Random",
+        desc: "Random knowledge well",
+        category: "Stats & Knowledge",
+        theme: "vintage",
+        glance: "Teleport to a random Wikipedia article. A wonderful way to discover unexpected historical events, scientific terms, or biographies."
+      },
+      {
+        id: 47,
+        title: "Time and Date",
+        url: "https://www.timeanddate.com",
+        desc: "Time, sunrises, and sky events",
+        category: "Cosmos & Science",
+        theme: "space",
+        glance: "The world's top portal for time zones, calendars, moon phases, solar eclipses, and astronomy events."
+      },
+      {
+        id: 48,
+        title: "ScienceDaily",
+        url: "https://www.sciencedaily.com",
+        desc: "Live stream of science news",
+        category: "Cosmos & Science",
+        theme: "data",
+        glance: "A daily news portal featuring articles on the latest discoveries in science, health, technology, and the environment."
+      },
+      {
+        id: 49,
+        title: "arXiv",
+        url: "https://arxiv.org",
+        desc: "Free preprints of scientific papers",
+        category: "Cosmos & Science",
+        theme: "data",
+        glance: "A free distribution service and open-access archive for millions of scholarly articles in physics, mathematics, computer science, and biology."
+      },
+      {
+        id: 50,
+        title: "ObservableHQ",
+        url: "https://observablehq.com",
+        desc: "Visualize data with live code",
+        category: "Stats & Knowledge",
+        theme: "data",
+        glance: "A platform to visualize and analyze data using interactive notebooks with live JavaScript code."
+      }
+    ];
+
+    // CSS Theme Variable Maps
+    const themeStyles = {
+      earth: {
+        primary: "#00cfc1",
+        bgTop: "#0a192f",
+        bgPage: "#050c16",
+        cardBg: "rgba(10, 25, 47, 0.7)",
+        textMain: "#e2e8f0",
+        textMuted: "#8892b0",
+        accent: "#00b4d8",
+        fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        borderColor: "rgba(0, 207, 193, 0.2)",
+        inputBg: "rgba(255, 255, 255, 0.05)",
+        dropdownColor: "#00b4d8",
+        shadowColor: "rgba(0, 207, 193, 0.2)"
+      },
+      space: {
+        primary: "#9d4edd",
+        bgTop: "#0c0813",
+        bgPage: "#030107",
+        cardBg: "rgba(18, 10, 30, 0.7)",
+        textMain: "#f3f4f6",
+        textMuted: "#a7a2b9",
+        accent: "#ff007f",
+        fontFamily: "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+        borderColor: "rgba(157, 78, 221, 0.25)",
+        inputBg: "rgba(157, 78, 221, 0.05)",
+        dropdownColor: "#70d6ff",
+        shadowColor: "rgba(157, 78, 221, 0.25)"
+      },
+      data: {
+        primary: "#2563eb",
+        bgTop: "#0f172a",
+        bgPage: "#020617",
+        cardBg: "rgba(15, 23, 42, 0.75)",
+        textMain: "#f8fafc",
+        textMuted: "#64748b",
+        accent: "#06b6d4",
+        fontFamily: 'system-ui, -apple-system, sans-serif',
+        borderColor: "rgba(37, 99, 235, 0.25)",
+        inputBg: "rgba(37, 99, 235, 0.05)",
+        dropdownColor: "#3b82f6",
+        shadowColor: "rgba(37, 99, 235, 0.2)"
+      },
+      vintage: {
+        primary: "#b85d38",
+        bgTop: "#fcf6e8",
+        bgPage: "#f4ead4",
+        cardBg: "#ffffff",
+        textMain: "#2b261f",
+        textMuted: "#7a6a58",
+        accent: "#8c4f2b",
+        fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif",
+        borderColor: "rgba(184, 93, 56, 0.3)",
+        inputBg: "#ffffff",
+        dropdownColor: "#1d4ed8",
+        shadowColor: "rgba(184, 93, 56, 0.12)"
+      },
+      art: {
+        primary: "#d4af37",
+        bgTop: "#1e140d",
+        bgPage: "#110b07",
+        cardBg: "rgba(30, 20, 13, 0.8)",
+        textMain: "#f4ede4",
+        textMuted: "#bca374",
+        accent: "#a94442",
+        fontFamily: '"Playfair Display", "Didot", "Cinzel", Georgia, serif',
+        borderColor: "rgba(212, 175, 55, 0.25)",
+        inputBg: "rgba(212, 175, 55, 0.05)",
+        dropdownColor: "#60a5fa",
+        shadowColor: "rgba(212, 175, 55, 0.25)"
+      },
+      playful: {
+        primary: "#ff6b6b",
+        bgTop: "#3c0944",
+        bgPage: "#220326",
+        cardBg: "rgba(60, 9, 68, 0.7)",
+        textMain: "#ffffff",
+        textMuted: "#d7a5dc",
+        accent: "#ffbe0b",
+        fontFamily: 'system-ui, sans-serif',
+        borderColor: "rgba(255, 107, 107, 0.3)",
+        inputBg: "rgba(255, 107, 107, 0.08)",
+        dropdownColor: "#90e0ef",
+        shadowColor: "rgba(255, 107, 107, 0.25)"
+      }
+    };
+
+    // DOM Elements
+    const siteSelect = document.getElementById("site-select");
+    const siteIndex = document.getElementById("site-index");
+    const categoryBadge = document.getElementById("category-badge");
+    const siteTitle = document.getElementById("site-title");
+    const siteSummary = document.getElementById("site-summary");
+    const glanceText = document.getElementById("glance-text");
+    const launchBtn = document.getElementById("launch-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    let currentIndex = 0;
+
+    // Build the Dropdown List with Categories
+    function initDropdown() {
+      const categories = {};
+      sites.forEach((site, index) => {
+        if (!categories[site.category]) {
+          categories[site.category] = [];
+        }
+        categories[site.category].push({ site, index });
+      });
+
+      for (const catName in categories) {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = catName;
+
+        categories[catName].forEach(({ site, index }) => {
+          const option = document.createElement("option");
+          option.value = index;
+          option.textContent = `${site.id}.) ${site.title}`;
+          optgroup.appendChild(option);
+        });
+
+        siteSelect.appendChild(optgroup);
+      }
+    }
+
+    // Apply the Visual Style according to Category and Theme configuration
+    function applyTheme(themeName) {
+      const theme = themeStyles[themeName] || themeStyles.earth;
+      
+      document.body.className = "";
+      document.body.classList.add(`theme-${themeName}`);
+
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--primary", theme.primary);
+      rootStyle.setProperty("--bg-top", theme.bgTop);
+      rootStyle.setProperty("--bg-page", theme.bgPage);
+      rootStyle.setProperty("--card-bg", theme.cardBg);
+      rootStyle.setProperty("--text-main", theme.textMain);
+      rootStyle.setProperty("--text-muted", theme.textMuted);
+      rootStyle.setProperty("--accent", theme.accent);
+      rootStyle.setProperty("--font-family", theme.fontFamily);
+      rootStyle.setProperty("--border-color", theme.borderColor);
+      rootStyle.setProperty("--input-bg", theme.inputBg);
+      rootStyle.setProperty("--dropdown-color", theme.dropdownColor);
+      rootStyle.setProperty("--shadow-color", theme.shadowColor);
+    }
+
+    // Load selected site details into the card
+    function loadSite(index) {
+      if (index < 0 || index >= sites.length) return;
+      
+      currentIndex = index;
+      const site = sites[index];
+
+      // Add a brief flip animation effect on theme change
+      const card = document.querySelector(".glance-card");
+      card.style.transform = "rotateY(10deg) translateY(-5px)";
+      setTimeout(() => {
+        card.style.transform = "";
+      }, 300);
+
+      // Update UI elements
+      siteSelect.value = index;
+      siteIndex.textContent = `SITE ${site.id} OF 50`;
+      categoryBadge.textContent = site.category;
+      siteTitle.textContent = site.title;
+      siteSummary.textContent = site.desc;
+      glanceText.textContent = site.glance;
+
+      // Update Action Button Link
+      launchBtn.href = site.url;
+
+      // Update Theme Appearance
+      applyTheme(site.theme);
+    }
+
+    // Event Listeners
+    siteSelect.addEventListener("change", (e) => {
+      loadSite(parseInt(e.target.value, 10));
+    });
+
+    prevBtn.addEventListener("click", () => {
+      let prevIndex = currentIndex - 1;
+      if (prevIndex < 0) prevIndex = sites.length - 1;
+      loadSite(prevIndex);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      let nextIndex = currentIndex + 1;
+      if (nextIndex >= sites.length) nextIndex = 0;
+      loadSite(nextIndex);
+    });
+
+    // Keyboard navigation to cycle sites
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === siteSelect) return;
+
+      if (e.key === "ArrowLeft") {
+        prevBtn.click();
+      } else if (e.key === "ArrowRight") {
+        nextBtn.click();
+      } else if (e.key === "Enter") {
+        // Press Enter to open active site in new window
+        launchBtn.click();
+      }
+    });
+
+    // Initialize Application
+    initDropdown();
+    loadSite(0); // Start with the first site
+  </script>
+</body>
+</html>
